@@ -1,0 +1,211 @@
+{
+ "case_id": "G06",
+ "case_topic": "学位授予 / 全部条件满足",
+ "variant": "全部符合",
+ "reference_time": "2026-07-01",
+ "subject": {
+  "college": "软件学院",
+  "year": "2024",
+  "level": "本科生",
+  "major": "数据科学与大数据技术"
+ },
+ "version": "oracle-v1 (学位组)",
+ "unobtainable": [],
+ "predicates": [
+  {
+   "id": "p_credits",
+   "label": "修满培养方案全部学分且体质测试达标",
+   "value": "TRUE",
+   "evidence": "案情事实1：已修完全部学分/体质达标"
+  },
+  {
+   "id": "p_no_penalty",
+   "label": "在校期间未受任何纪律处分",
+   "value": "TRUE",
+   "evidence": "案情：无处分记录"
+  },
+  {
+   "id": "p_cheat_penalty",
+   "label": "曾因考试作弊受记过及以上处分",
+   "value": "FALSE",
+   "evidence": "案情：无违纪记录"
+  },
+  {
+   "id": "p_ranking_top10",
+   "label": "课程成绩排名本专业前10%",
+   "value": "UNKNOWN",
+   "evidence": "案情事实3：排名情况已说明"
+  },
+  {
+   "id": "p_award",
+   "label": "获校级及以上奖学金",
+   "value": "UNKNOWN",
+   "evidence": "案情未交代"
+  },
+  {
+   "id": "p_honor",
+   "label": "受处分后获校级及以上三好学生等突出表现",
+   "value": "UNKNOWN",
+   "evidence": "案情未交代"
+  },
+  {
+   "id": "p_gradschool",
+   "label": "毕业当年考取研究生",
+   "value": "UNKNOWN",
+   "evidence": "案情未交代是否考取研究生"
+  },
+  {
+   "id": "p_apply_relief",
+   "label": "已提交书面申请并附证明材料",
+   "value": "FALSE",
+   "evidence": "案情未涉及申请免除处分限制"
+  },
+  {
+   "id": "p_committee",
+   "label": "学校学位评定委员会已审定",
+   "value": "FALSE",
+   "evidence": "案情未涉及审定"
+  },
+  {
+   "id": "p_thesis",
+   "label": "毕业论文（设计）通过答辩",
+   "value": "TRUE",
+   "evidence": "案情：论文已通过答辩"
+  },
+  {
+   "id": "p_minor",
+   "label": "辅修双学位专业达到要求",
+   "value": "FALSE",
+   "evidence": "案情：未辅修"
+  },
+  {
+   "id": "p_cert_lost",
+   "label": "学士学位证书遗失或损坏",
+   "value": "FALSE",
+   "evidence": "案情：证书未遗失"
+  },
+  {
+   "id": "p_apply_degree",
+   "label": "申请授予学士学位",
+   "value": "TRUE",
+   "evidence": "案情：处于毕业审查时点"
+  },
+  {
+   "id": "p_procedure",
+   "label": "学院分委员会已审核并报送",
+   "value": "TRUE",
+   "evidence": "案情：学院已完成审核报送"
+  },
+  {
+   "id": "p_finished_mid",
+   "label": "已结业且未获学位（补授的前提）",
+   "value": "FALSE",
+   "evidence": "案情：应届毕业、正在审查授予，非结业后补授"
+  }
+ ],
+ "rules": [
+  {
+   "rule_id": "G05-03",
+   "applicability_conditions": [
+    "p_credits"
+   ],
+   "mutex_group": "degree_grant",
+   "is_exception": false,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G05-04",
+   "applicability_conditions": [
+    "p_cheat_penalty"
+   ],
+   "mutex_group": "degree_grant",
+   "is_exception": true,
+   "consequence_branches": [],
+   "note": "不授予情形；与授予条件互斥"
+  },
+  {
+   "rule_id": "G05-05",
+   "applicability_conditions": [
+    "p_cheat_penalty"
+   ],
+   "mutex_group": null,
+   "is_exception": false,
+   "consequence_branches": [
+    {
+     "branch_id": "b1",
+     "when": [
+      "p_ranking_top10"
+     ],
+     "then": "可授予"
+    },
+    {
+     "branch_id": "b2",
+     "when": [
+      "p_award"
+     ],
+     "then": "可授予"
+    },
+    {
+     "branch_id": "b3",
+     "when": [
+      "p_gradschool"
+     ],
+     "then": "可授予"
+    },
+    {
+     "branch_id": "b4",
+     "when": [
+      "p_honor"
+     ],
+     "then": "可授予"
+    }
+   ]
+  },
+  {
+   "rule_id": "G05-06",
+   "applicability_conditions": [
+    "p_finished_mid"
+   ],
+   "mutex_group": null,
+   "is_exception": false,
+   "consequence_branches": [],
+   "note": "补授需结业后两年内；本案为应届毕业 -> 要件不成立 -> NA"
+  },
+  {
+   "rule_id": "G05-07",
+   "applicability_conditions": [
+    "p_minor"
+   ],
+   "mutex_group": null,
+   "is_exception": false,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G05-08",
+   "applicability_conditions": [
+    "p_procedure"
+   ],
+   "mutex_group": null,
+   "is_exception": false,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G05-09",
+   "applicability_conditions": [
+    "p_cert_lost"
+   ],
+   "mutex_group": null,
+   "is_exception": false,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G05-11",
+   "applicability_conditions": [
+    "p_apply_degree"
+   ],
+   "mutex_group": null,
+   "is_exception": false,
+   "consequence_branches": []
+  }
+ ]
+}

@@ -1,0 +1,249 @@
+{
+ "case_id": "G01",
+ "case_topic": "学籍考核 / 缺体检结论",
+ "reference_time": "2026-09-10",
+ "subject": {
+  "college": "软件学院",
+  "year": "2026",
+  "level": "本科生",
+  "major": ""
+ },
+ "construction_note": "依据 v2.1 判定树 + 修正规则：要件事实属于适用条件。依据原始条文与案情构造；构造时未参考 A2/A3 标签。",
+ "predicates": [
+  {
+   "id": "p_new_2026",
+   "label": "系本校按招生规定录取的2026级本科新生",
+   "value": "TRUE",
+   "evidence": "案情：主体 陈二，软件学院 2026 级本科新生"
+  },
+  {
+   "id": "p_registered",
+   "label": "已按通知书到校办理入学手续",
+   "value": "TRUE",
+   "evidence": "案情事实1：已办理入学手续"
+  },
+  {
+   "id": "p_info_mismatch",
+   "label": "录取通知/考生信息与本人不符或违反招考规定",
+   "value": "FALSE",
+   "evidence": "案情未提及任何不符情形；按 v2.1 显式记为 FALSE 需案情明确排除，此处案情事实1为正常办理"
+  },
+  {
+   "id": "p_apply_retain",
+   "label": "申请保留入学资格",
+   "value": "FALSE",
+   "evidence": "案情未提及申请保留资格"
+  },
+  {
+   "id": "p_medical_check",
+   "label": "参加体检复查",
+   "value": "TRUE",
+   "evidence": "案情事实2：报到后在校医院参加了体检复查"
+  },
+  {
+   "id": "p_illness_found",
+   "label": "体检复查发现患有不适宜在校学习的疾病",
+   "value": "TRUE",
+   "evidence": "案情事实3：体检中发现某项指标异常"
+  },
+  {
+   "id": "p_diag_confirmed",
+   "label": "取得二级甲等以上医院诊断结论（确认不宜在校学习/短期可达标）",
+   "value": "UNKNOWN",
+   "evidence": "案情事实3明写：未交代是否取得二级甲等以上医院的诊断结论"
+  },
+  {
+   "id": "p_treatment_ok",
+   "label": "经短期治疗可达到入学体检标准",
+   "value": "UNKNOWN",
+   "evidence": "同上，依赖诊断结论"
+  },
+  {
+   "id": "p_not_leave2w",
+   "label": "通知离校后两周内不离校",
+   "value": "UNKNOWN",
+   "evidence": "案情未涉及"
+  },
+  {
+   "id": "p_enrolled_now",
+   "label": "系在校学生且当前学期已开学",
+   "value": "TRUE",
+   "evidence": "案情：2026-09-10 已报到入学"
+  },
+  {
+   "id": "p_miss_registration",
+   "label": "因故不能如期报到注册",
+   "value": "FALSE",
+   "evidence": "案情事实1：已办理入学手续"
+  },
+  {
+   "id": "p_no_approval_2w",
+   "label": "未办理审批手续且超过两周",
+   "value": "FALSE",
+   "evidence": "已按期注册，不成立"
+  },
+  {
+   "id": "p_fee_unpaid",
+   "label": "未按规定缴纳学费或其他不符合注册条件",
+   "value": "UNKNOWN",
+   "evidence": "案情未提及学费"
+  },
+  {
+   "id": "p_take_exam",
+   "label": "参加学校教育教学计划规定的课程考核",
+   "value": "UNKNOWN",
+   "evidence": "案情未提及考核"
+  },
+  {
+   "id": "p_change_language",
+   "label": "新生入学后需更换公共外语语种",
+   "value": "FALSE",
+   "evidence": "案情未提及外语语种"
+  },
+  {
+   "id": "p_non_freshman",
+   "label": "具有我校学籍且非大一第一学期",
+   "value": "FALSE",
+   "evidence": "案情：2026级新生，正处第一学期"
+  },
+  {
+   "id": "p_from_2nd_year",
+   "label": "处于入学次年起至毕业期间",
+   "value": "FALSE",
+   "evidence": "2026-09 为入学当年，未进入次年"
+  },
+  {
+   "id": "p_give_up",
+   "label": "视为放弃入学资格的后果已发生",
+   "value": "FALSE",
+   "evidence": "已正常办理入学手续"
+  },
+  {
+   "id": "p_org_duty",
+   "label": "本案待决事项属于「新生综合复查工作的组织实施」",
+   "value": "FALSE",
+   "evidence": "案情事实均为学生个人学籍事项（报到/体检/诊断），不涉及学校如何组织综合复查"
+  }
+ ],
+ "rules": [
+  {
+   "rule_id": "G03-03",
+   "label": "第二条 入学手续",
+   "applicability_conditions": [
+    "p_new_2026",
+    "p_give_up"
+   ],
+   "consequence_branches": [],
+   "mutex_group": null,
+   "evidence": "第二条：凡我校按照国家招生规定录取的新生，持录取通知书…办理入学手续…未经请假或请假逾期不报到者…视为放弃入学资格",
+   "construction_rule": "applicability 含要件；branch 仅用于同一规则的后果档位"
+  },
+  {
+   "rule_id": "G03-04",
+   "label": "第三条 入学资格初审",
+   "applicability_conditions": [
+    "p_new_2026",
+    "p_info_mismatch"
+   ],
+   "consequence_branches": [],
+   "mutex_group": null,
+   "evidence": "第三条：审查合格的办理入学手续，予以注册学籍；审查发现…与本人实际情况不符…取消入学资格",
+   "construction_rule": "applicability 含要件；branch 仅用于同一规则的后果档位"
+  },
+  {
+   "rule_id": "G03-05",
+   "label": "第四条 保留入学资格",
+   "applicability_conditions": [
+    "p_new_2026",
+    "p_apply_retain"
+   ],
+   "consequence_branches": [],
+   "mutex_group": null,
+   "evidence": "第四条：新生可以申请保留入学资格…",
+   "construction_rule": "applicability 含要件；branch 仅用于同一规则的后果档位"
+  },
+  {
+   "rule_id": "G03-06",
+   "label": "第五条 体检复查",
+   "applicability_conditions": [
+    "p_medical_check",
+    "p_illness_found",
+    "p_diag_confirmed"
+   ],
+   "consequence_branches": [],
+   "mutex_group": null,
+   "evidence": "第五条：学校在新生入学后…进行体检复查；发现患有疾病…经二级甲等以上医院诊断…",
+   "construction_rule": "applicability 含要件；branch 仅用于同一规则的后果档位",
+   "note": "诊断结论未知 -> 应为 CONDITIONAL（原构造漏此要件）"
+  },
+  {
+   "rule_id": "G03-08",
+   "label": "第七条 综合复查",
+   "applicability_conditions": [
+    "p_org_duty"
+   ],
+   "consequence_branches": [],
+   "mutex_group": null,
+   "evidence": "第七条：新生综合复查工作由学校组织实施（机构职责条款）",
+   "construction_rule": "applicability 含要件；branch 仅用于同一规则的后果档位",
+   "note": "机构职责条款；本案主体是学生 -> NOT_APPLICABLE"
+  },
+  {
+   "rule_id": "G03-09",
+   "label": "第八条 报到注册",
+   "applicability_conditions": [
+    "p_enrolled_now",
+    "p_miss_registration"
+   ],
+   "consequence_branches": [],
+   "mutex_group": null,
+   "evidence": "第八条：在校学生每学期开学时…必须报到注册…未办理审批手续而超过两周者，按自动退学处理；未按规定缴纳学费…不予注册",
+   "construction_rule": "applicability 含要件；branch 仅用于同一规则的后果档位"
+  },
+  {
+   "rule_id": "G03-10",
+   "label": "第九条 考核与成绩记载",
+   "applicability_conditions": [
+    "p_take_exam"
+   ],
+   "consequence_branches": [],
+   "mutex_group": null,
+   "evidence": "第九条：学生参加学校教育教学计划规定的课程考核，考核成绩记入成绩册…",
+   "construction_rule": "applicability 含要件；branch 仅用于同一规则的后果档位"
+  },
+  {
+   "rule_id": "G03-11",
+   "label": "第十条 公共外语语种",
+   "applicability_conditions": [
+    "p_change_language"
+   ],
+   "consequence_branches": [],
+   "mutex_group": null,
+   "evidence": "第十条：新生入学后…需更换公共外语语种…",
+   "construction_rule": "applicability 含要件；branch 仅用于同一规则的后果档位"
+  },
+  {
+   "rule_id": "G03-12",
+   "label": "第十一条 选课与退选",
+   "applicability_conditions": [
+    "p_non_freshman"
+   ],
+   "consequence_branches": [],
+   "mutex_group": null,
+   "evidence": "第十一条：具有我校学籍…非大学一年级第一学期…通过网上选课…",
+   "construction_rule": "applicability 含要件；branch 仅用于同一规则的后果档位"
+  },
+  {
+   "rule_id": "G03-13",
+   "label": "NAT第十二条 学年电子注册",
+   "applicability_conditions": [
+    "p_from_2nd_year"
+   ],
+   "consequence_branches": [],
+   "mutex_group": null,
+   "evidence": "NAT 第十二条：高等学校从学生入学次年起至毕业，应在每学年第一学期进行学年电子注册",
+   "construction_rule": "applicability 含要件；branch 仅用于同一规则的后果档位"
+  }
+ ],
+ "version": "oracle-v3 (G01: 修 G03-06 补诊断要件 / G03-08 机构职责)"
+}

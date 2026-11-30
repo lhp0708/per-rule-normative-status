@@ -1,0 +1,140 @@
+{
+ "case_id": "G11",
+ "case_topic": "推免 / 获奖在 2026 年之前",
+ "variant": "旧奖项计时",
+ "reference_time": "2026-09-20",
+ "subject": {
+  "college": "软件学院",
+  "year": "2024",
+  "level": "本科生",
+  "major": "数据科学与大数据技术"
+ },
+ "version": "oracle-v1 (推免组)",
+ "unobtainable": [],
+ "predicates": [
+  {
+   "id": "p_eligible",
+   "label": "应届本科毕业生（非专升本/第二学士/独立学院）",
+   "value": "TRUE",
+   "evidence": "案情事实1：纳入国家普通本科招生计划录取的应届毕业生"
+  },
+  {
+   "id": "p_rank_top",
+   "label": "课程成绩排名进入本专业前列",
+   "value": "TRUE",
+   "evidence": "案情事实2：成绩排名本专业前列"
+  },
+  {
+   "id": "p_won_A",
+   "label": "获国家级A类赛事金奖",
+   "value": "TRUE",
+   "evidence": "案情事实3：获中国国际大学生创新大赛国家级A类金奖"
+  },
+  {
+   "id": "p_rank_known",
+   "label": "本人获奖排名已明确",
+   "value": "TRUE",
+   "evidence": "案情事实3：本人排名第1"
+  },
+  {
+   "id": "p_pre2026",
+   "label": "获奖时间在2026年1月1日之前",
+   "value": "TRUE",
+   "evidence": "案情：2025年获奖（2025年5月，早于2026-01-01，适用旧办法）"
+  },
+  {
+   "id": "p_won_BCD",
+   "label": "获国家级B/C/D类赛事奖项",
+   "value": "FALSE",
+   "evidence": "本案获奖为国家级A类，非B/C/D类"
+  },
+  {
+   "id": "p_applied",
+   "label": "已按规定提交推免申请及全部材料",
+   "value": "TRUE",
+   "evidence": "案情事实4"
+  },
+  {
+   "id": "p_publicized",
+   "label": "学院已完成综合测评与初选并公示",
+   "value": "TRUE",
+   "evidence": "案情事实5"
+  },
+  {
+   "id": "p_appealed",
+   "label": "已提出申诉",
+   "value": "FALSE",
+   "evidence": "案情未涉及申诉"
+  },
+  {
+   "id": "p_inconsistent",
+   "label": "存在与本补充规定不一致的校级规定",
+   "value": "FALSE",
+   "evidence": "案情未提及任何规定冲突"
+  }
+ ],
+ "rules": [
+  {
+   "rule_id": "G01-02",
+   "applicability_conditions": [
+    "p_won_A",
+    "p_rank_known"
+   ],
+   "mutex_group": null,
+   "consequence_branches": [],
+   "note": "竞赛加分按本人排名分档；排名未知则无法计算"
+  },
+  {
+   "rule_id": "G01-05",
+   "applicability_conditions": [
+    "p_won_A",
+    "p_rank_known"
+   ],
+   "mutex_group": null,
+   "consequence_branches": [],
+   "note": "第4项为计分表，需获奖且排名已知；G07排名未知 -> CONDITIONAL"
+  },
+  {
+   "rule_id": "G01-09",
+   "applicability_conditions": [
+    "p_inconsistent"
+   ],
+   "mutex_group": null,
+   "consequence_branches": [],
+   "note": "第3项为冲突时的优先适用条款；本案无冲突 -> NA"
+  },
+  {
+   "rule_id": "G01-11",
+   "applicability_conditions": [],
+   "mutex_group": null,
+   "consequence_branches": [],
+   "note": "禁止性规定；本案未违反，规则适用且被遵守"
+  },
+  {
+   "rule_id": "G01-12",
+   "applicability_conditions": [
+    "p_eligible",
+    "p_rank_top"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G01-13",
+   "applicability_conditions": [
+    "p_applied",
+    "p_publicized"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G01-15",
+   "applicability_conditions": [
+    "p_appealed"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "G01": {
+  "facts": {
+   "已办理入学手续": true,
+   "参加体检复查": true,
+   "体检指标异常": true,
+   "取得二级甲等以上医院诊断结论": false,
+   "学校作出处理决定": false
+  },
+  "extract": {
+   "G03-03": {
+    "rule_id": "G03-03",
+    "hierarchy": "UNI",
+    "effective_date": "2017-09-01",
+    "scope": {},
+    "conditions": [
+     "新生未按期报到",
+     "未请假或请假逾期"
+    ],
+    "conclusion": "视为放弃入学资格（除不可抗力等正当事由外）",
+    "supersedes": [],
+    "depends_on": [],
+    "is_exception": false
+   },
+   "G03-04": {
+    "rule_id": "G03-04",
+    "hierarchy": "UNI",
+    "effective_date": "2017-09-01",
+    "scope": {},
+    "conditions": [
+     "入学资格初步审查不合格",
+     "录取通知/考生信息与本人不符",
+     "违反国家招生考试规定"
+    ],
+    "conclusion": "取消入学资格",
+    "supersedes": [],
+    "depends_on": [],
+    "is_exception": false
+   },
+   "G03-05": {
+    "rule_id": "G03-05",
+    "hierarchy": "UNI",
+    "effective_date": "2017-09-01",
+    "scope": {},
+    "conditions": [
+     "申请保留入学资格",
+     "经招生就业处和主管校领导批准"
+    ],
+    "conclusion": "发给保留入学资格通知书，可保留1—2年；应征入伍可保留至退役后2年；期满前申请入学经审查合格办理手续，否则取消或视为放弃",
+    "supersedes": [],
+    "depends_on": [],
+    "is_exception": false
+   },
+   "G03-06": {
+    "rule_id": "G03-06",
+    "hierarchy": "UNI",
+    "effective_date": "2017-09-01",
+    "scope": {},
+    "conditions": [
+     "体检复查发现患有疾病",
+     "不宜在校学习但短期治疗可达标",
+     "两周内不离校"
+    ],
+    "conclusion": "可保留入学资格并离校治疗；若两周内不离校则取消保留入学资格",
+    "supersedes": [],
+    "depends_on": [],
+    "is_exception": false
+   },
+   "G03-08": {
+    "rule_id": "G03-08",
+    "hierarchy": "UNI",
+    "effective_date": "2017-09-01",
+    "scope": {},
+    "conditions": [
+     "新生综合复查工作组织实施"
+    ],
+    "conclusion": "由教务处统计汇总，学生处复核后上报省教育行政部门",
+    "supersedes": [],
+    "depends_on": [],
+    "is_exception": false
+   },
+   "G03-09": {
+    "rule_id": "G03-09",
+    "hierarchy": "UNI",
+    "effective_date": "2017-09-01",
+    "scope": {},
+    "conditions": [
+     "在校学生每学期开学时",
+     "因故不能如期报到注册且超过两周未办理审批手续",
+     "未按规定缴纳学费或其他不符合注册条件"
+    ],
+    "conclusion": "按自动退学处理；不予注册",
+    "supersedes": [],
+    "depends_on": [],
+    "is_exception": false
+   },
+   "G03-10": {
+    "rule_id": "G03-10",
+    "hierarchy": "UNI",
+    "effective_date": "2017-09-01",
+    "scope": {},
+    "conditions": [
+     "参加学校教育教学计划规定的课程考核"
+    ],
+    "conclusion": "考核成绩记入成绩册，归入学籍档案",
+    "supersedes": [],
+    "depends_on": [],
+    "is_exception": false
+   },
+   "G03-11": {
+    "rule_id": "G03-11",
+    "hierarchy": "UNI",
+    "effective_date": "2017-09-01",
+    "scope": {},
+    "conditions": [
+     "新生入学后需更换公共外语语种",
+     "在入学第一学期开课两周内提交书面申请",
+     "经学院及外语学院教学院长同意"
+    ],
+    "conclusion": "教务处教务科备案",
+    "supersedes": [],
+    "depends_on": [],
+    "is_exception": false
+   },
+   "G03-12": {
+    "rule_id": "G03-12",
+    "hierarchy": "UNI",
+    "effective_date": "2017-09-01",
+    "scope": {
+     "level": "本、专科生"
+    },
+    "conditions": [
+     "具有我校学籍",
+     "非大学一年级第一学期",
+     "选修课或体育必修课"
+    ],
+    "conclusion": "必须通过每个学期的网上选课方可进行课程学习，且不得由他人代选。具体执行需遵循公共体育课“1+3”模式及四个选课阶段（预选、第一次补退选、第二次补选等）的规定；特殊情况可咨询学院教科办；未按时退选视为有效；转专业/复学等特定情形需在开学一月内办理手续或提交书面申请审批。",
+    "supersedes": [],
+    "depends_on": [],
+    "is_exception": false
+   },
+   "G03-13": {
+    "rule_id": "G03-13",
+    "hierarchy": "NAT",
+    "effective_date": "2014-09-01",
+    "scope": {},
+    "conditions": [
+     "高等学校学生",
+     "从入学次年起至毕业期间",
+     "每学年第一学期"
+    ],
+    "conclusion": "应进行学年电子注册，包括在校生新学年注册、上学年学籍变动、学籍记载、学籍注销以及取得的其他证书的标注。实行学分制的学校无需标注留级、降级、跳级情况。",
+    "supersedes": [],
+    "depends_on": [],
+    "is_exception": false
+   }
+  },
+  "err": "",
+  "version": "t2-main-v2-2026-10-25",
+  "model": "qwen3.8-flash"
+ }
+}

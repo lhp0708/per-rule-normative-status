@@ -1,0 +1,282 @@
+{
+ "case_id": "G14",
+ "case_topic": "违纪处分 / 关键证据缺失",
+ "reference_time": "2026-06-20",
+ "subject": {
+  "college": "软件学院",
+  "year": "2024",
+  "level": "本科生",
+  "major": ""
+ },
+ "version": "oracle-v2 (返工：后果型规则的要件取「违纪事实成立」层)",
+ "construction_note": "按八字段重建。unobtainable 谓词表示证据已确认不可取得，按 v2.1 步骤 3a 判 UNRESOLVED。",
+ "unobtainable": [
+  "p_violation_established",
+  "p_cheat_established"
+ ],
+ "field_table": [
+  {
+   "rule_id": "G02-02",
+   "normative_subject": "学生",
+   "pending_issue": "应给予何种处分",
+   "applicability_conditions": [],
+   "branch_conditions": [],
+   "evidence_state": "无需事实",
+   "status": "GOVERNING",
+   "branch_status": "NONE",
+   "rationale": "第四条为处分种类的列举性条款，不依赖个案事实；与第五条同属一般规定"
+  },
+  {
+   "rule_id": "G02-03",
+   "normative_subject": "学生",
+   "pending_issue": "处分期限如何计算",
+   "applicability_conditions": [],
+   "branch_conditions": [],
+   "evidence_state": "无需事实",
+   "status": "GOVERNING",
+   "branch_status": "NONE",
+   "rationale": "第五条为期限计算的一般规定，不依赖个案事实"
+  },
+  {
+   "rule_id": "G02-04",
+   "normative_subject": "学校",
+   "pending_issue": "处分证据是否充分",
+   "applicability_conditions": [
+    "p_violation_established"
+   ],
+   "branch_conditions": [],
+   "evidence_state": "UNKNOWN(不可取得)",
+   "status": "UNRESOLVED",
+   "branch_status": "UNKNOWN",
+   "rationale": "第六条要求处分须提供有效证据；本案证据已确认不可取得"
+  },
+  {
+   "rule_id": "G02-06",
+   "normative_subject": "学生",
+   "pending_issue": "是否从轻",
+   "applicability_conditions": [
+    "p_mitigating"
+   ],
+   "branch_conditions": [],
+   "evidence_state": "FALSE",
+   "status": "NOT_APPLICABLE",
+   "branch_status": "NONE",
+   "rationale": "第八条从轻情形；案情未涉及任何从轻情形"
+  },
+  {
+   "rule_id": "G02-07",
+   "normative_subject": "学生",
+   "pending_issue": "是否从重",
+   "applicability_conditions": [
+    "p_aggravating"
+   ],
+   "branch_conditions": [],
+   "evidence_state": "FALSE",
+   "status": "NOT_APPLICABLE",
+   "branch_status": "NONE",
+   "rationale": "第九条从重情形；案情未涉及"
+  },
+  {
+   "rule_id": "G02-08",
+   "normative_subject": "学生",
+   "pending_issue": "留校察看如何执行",
+   "applicability_conditions": [
+    "p_probation"
+   ],
+   "branch_conditions": [],
+   "evidence_state": "FALSE",
+   "status": "NOT_APPLICABLE",
+   "branch_status": "NONE",
+   "rationale": "第十条以受留校察看处分为前提；本案未作出任何处分"
+  },
+  {
+   "rule_id": "G02-09",
+   "normative_subject": "学生",
+   "pending_issue": "申诉权如何行使",
+   "applicability_conditions": [
+    "p_discipline_imposed"
+   ],
+   "branch_conditions": [],
+   "evidence_state": "FALSE",
+   "status": "NOT_APPLICABLE",
+   "branch_status": "NONE",
+   "rationale": "第十一条以已作出处分为前提；本案尚未作出处分"
+  },
+  {
+   "rule_id": "G02-10",
+   "normative_subject": "学生",
+   "pending_issue": "是否附加处理",
+   "applicability_conditions": [
+    "p_violation_established"
+   ],
+   "branch_conditions": [],
+   "evidence_state": "UNKNOWN(不可取得)",
+   "status": "UNRESOLVED",
+   "branch_status": "UNKNOWN",
+   "rationale": "第十二条附加处理依附于处分；违纪是否成立不可确定"
+  },
+  {
+   "rule_id": "G02-12",
+   "normative_subject": "学校",
+   "pending_issue": "由谁决定处分",
+   "applicability_conditions": [
+    "p_violation_established"
+   ],
+   "branch_conditions": [],
+   "evidence_state": "UNKNOWN(不可取得)",
+   "status": "UNRESOLVED",
+   "branch_status": "UNKNOWN",
+   "rationale": "第十四条决定权限依附于处分；违纪是否成立不可确定"
+  },
+  {
+   "rule_id": "G02-13",
+   "normative_subject": "学校",
+   "pending_issue": "成绩是否记为无效",
+   "applicability_conditions": [
+    "p_cheat_established"
+   ],
+   "branch_conditions": [],
+   "evidence_state": "UNKNOWN(不可取得)",
+   "status": "UNRESOLVED",
+   "branch_status": "UNKNOWN",
+   "rationale": "第十八条以严重违反考核纪律或作弊为前提；作弊事实不可取得"
+  },
+  {
+   "rule_id": "G02-14",
+   "normative_subject": "学校",
+   "pending_issue": "应给予何种处分",
+   "applicability_conditions": [
+    "p_violation_established"
+   ],
+   "branch_conditions": [],
+   "evidence_state": "UNKNOWN(不可取得)",
+   "status": "UNRESOLVED",
+   "branch_status": "UNKNOWN",
+   "rationale": "第五十一条列举处分种类；同上"
+  }
+ ],
+ "predicates": [
+  {
+   "id": "p_violation_established",
+   "label": "王四的违纪事实已成立",
+   "value": "UNKNOWN",
+   "evidence": "唯一材料为有矛盾者的单方陈述；监控未录、监考未发现、本人否认、补充调查无果 -> 证据已确认不可取得"
+  },
+  {
+   "id": "p_cheat_established",
+   "label": "王四考试作弊事实已成立",
+   "value": "UNKNOWN",
+   "evidence": "同上；监考未收缴物品"
+  },
+  {
+   "id": "p_mitigating",
+   "label": "存在从轻/减轻情形",
+   "value": "FALSE",
+   "evidence": "案情未涉及主动承认、检举或受胁迫"
+  },
+  {
+   "id": "p_aggravating",
+   "label": "存在从重/加重情形",
+   "value": "FALSE",
+   "evidence": "案情未涉及打击报复、包庇、屡犯"
+  },
+  {
+   "id": "p_probation",
+   "label": "受留校察看处分",
+   "value": "FALSE",
+   "evidence": "未作出任何处分"
+  },
+  {
+   "id": "p_discipline_imposed",
+   "label": "已作出纪律处分决定",
+   "value": "FALSE",
+   "evidence": "学院多次补充调查，尚未作出处分决定"
+  }
+ ],
+ "rules": [
+  {
+   "rule_id": "G02-02",
+   "applicability_conditions": [],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G02-03",
+   "applicability_conditions": [],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G02-04",
+   "applicability_conditions": [
+    "p_violation_established"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G02-06",
+   "applicability_conditions": [
+    "p_mitigating"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G02-07",
+   "applicability_conditions": [
+    "p_aggravating"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G02-08",
+   "applicability_conditions": [
+    "p_probation"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G02-09",
+   "applicability_conditions": [
+    "p_discipline_imposed"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G02-10",
+   "applicability_conditions": [
+    "p_violation_established"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G02-12",
+   "applicability_conditions": [
+    "p_violation_established"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G02-13",
+   "applicability_conditions": [
+    "p_cheat_established"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G02-14",
+   "applicability_conditions": [
+    "p_violation_established"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  }
+ ]
+}

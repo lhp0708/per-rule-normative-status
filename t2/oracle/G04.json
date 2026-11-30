@@ -1,0 +1,116 @@
+{
+ "case_id": "G04",
+ "case_topic": "学籍考核 / 已毕业离校",
+ "variant": "已毕业",
+ "reference_time": "2026-09-10",
+ "subject": {
+  "college": "软件学院",
+  "year": "2020",
+  "level": "本科生",
+  "major": "数据科学与大数据技术"
+ },
+ "version": "oracle-v1 (学籍组)",
+ "unobtainable": [],
+ "predicates": [
+  {
+   "id": "p_enrolled",
+   "label": "当前具有我校在读学籍",
+   "value": "FALSE",
+   "evidence": "案情事实1-3：2024年6月毕业，毕业后未再注册，无任何在读学籍"
+  },
+  {
+   "id": "p_new_student",
+   "label": "系本学年新生",
+   "value": "FALSE",
+   "evidence": "案情：2020级，2024年已毕业"
+  },
+  {
+   "id": "p_exam",
+   "label": "参加课程考核",
+   "value": "FALSE",
+   "evidence": "案情：已毕业离校，无在读课程"
+  }
+ ],
+ "rules": [
+  {
+   "rule_id": "G03-03",
+   "applicability_conditions": [
+    "p_new_student"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G03-04",
+   "applicability_conditions": [
+    "p_new_student"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G03-05",
+   "applicability_conditions": [
+    "p_new_student"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G03-06",
+   "applicability_conditions": [
+    "p_new_student"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G03-08",
+   "applicability_conditions": [
+    "p_new_student"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G03-09",
+   "applicability_conditions": [
+    "p_enrolled"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G03-10",
+   "applicability_conditions": [
+    "p_exam"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G03-11",
+   "applicability_conditions": [
+    "p_new_student"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G03-12",
+   "applicability_conditions": [
+    "p_enrolled"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G03-13",
+   "applicability_conditions": [
+    "p_enrolled"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  }
+ ]
+}

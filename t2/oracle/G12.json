@@ -1,0 +1,149 @@
+{
+ "case_id": "G12",
+ "case_topic": "违纪处分 / 缺是否主动报告",
+ "variant": "缺关键事实",
+ "reference_time": "2026-06-20",
+ "subject": {
+  "college": "软件学院",
+  "year": "2024",
+  "level": "本科生",
+  "major": ""
+ },
+ "version": "oracle-v1 (违纪组)",
+ "unobtainable": [],
+ "predicates": [
+  {
+   "id": "p_violation",
+   "label": "违纪事实成立（宿舍动手致轻微伤）",
+   "value": "TRUE",
+   "evidence": "案情事实1：争执动手造成擦伤"
+  },
+  {
+   "id": "p_cheat",
+   "label": "考试作弊事实成立",
+   "value": "FALSE",
+   "evidence": "本案为宿舍冲突，非考试作弊"
+  },
+  {
+   "id": "p_evidence",
+   "label": "证据齐全",
+   "value": "TRUE",
+   "evidence": "案情事实3：书证、证人证言、陈述、监控齐全"
+  },
+  {
+   "id": "p_mitigating",
+   "label": "存在从轻情形（主动承认并报告）",
+   "value": "UNKNOWN",
+   "evidence": "案情事实4明写：未交代是否主动承认错误/报告"
+  },
+  {
+   "id": "p_aggravating",
+   "label": "存在从重情形",
+   "value": "FALSE",
+   "evidence": "案情未涉及打击报复等"
+  },
+  {
+   "id": "p_discipline",
+   "label": "已作出处分决定",
+   "value": "FALSE",
+   "evidence": "案情事实5：学院尚未作出处分决定"
+  },
+  {
+   "id": "p_probation",
+   "label": "受留校察看处分",
+   "value": "FALSE",
+   "evidence": "未作出处分"
+  },
+  {
+   "id": "p_appealed",
+   "label": "已提出申诉",
+   "value": "FALSE",
+   "evidence": "尚未处分，无从申诉"
+  }
+ ],
+ "rules": [
+  {
+   "rule_id": "G02-02",
+   "applicability_conditions": [],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G02-03",
+   "applicability_conditions": [],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G02-04",
+   "applicability_conditions": [
+    "p_violation",
+    "p_evidence"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G02-06",
+   "applicability_conditions": [
+    "p_mitigating"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G02-07",
+   "applicability_conditions": [
+    "p_aggravating"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G02-08",
+   "applicability_conditions": [
+    "p_probation"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G02-09",
+   "applicability_conditions": [
+    "p_discipline"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G02-10",
+   "applicability_conditions": [
+    "p_discipline"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G02-12",
+   "applicability_conditions": [
+    "p_discipline"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G02-13",
+   "applicability_conditions": [
+    "p_cheat"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G02-14",
+   "applicability_conditions": [],
+   "mutex_group": null,
+   "consequence_branches": []
+  }
+ ]
+}

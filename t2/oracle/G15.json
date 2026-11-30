@@ -1,0 +1,101 @@
+{
+ "case_id": "G15",
+ "case_topic": "奖助学金 / 未通过困难认定",
+ "reference_time": "2026-10-01",
+ "subject": {
+  "college": "软件学院",
+  "year": "2024",
+  "level": "本科生",
+  "major": ""
+ },
+ "version": "oracle-v1 (奖助组)",
+ "unobtainable": [],
+ "predicates": [
+  {
+   "id": "p_difficulty_certified",
+   "label": "通过家庭经济困难认定",
+   "value": "FALSE",
+   "evidence": "案情事实1：未通过困难认定"
+  },
+  {
+   "id": "p_applied",
+   "label": "已提交助学贷款申请",
+   "value": "TRUE",
+   "evidence": "案情事实2：仍提交了申请"
+  },
+  {
+   "id": "p_approved",
+   "label": "审批通过",
+   "value": "FALSE",
+   "evidence": "未在困难生库，未获批准"
+  },
+  {
+   "id": "p_has_loan",
+   "label": "存在有效的助学贷款关系",
+   "value": "FALSE",
+   "evidence": "案情事实4：未签订任何借款合同"
+  },
+  {
+   "id": "p_continue_study",
+   "label": "毕业后继续攻读学位",
+   "value": "FALSE",
+   "evidence": "案情未涉及"
+  },
+  {
+   "id": "p_transfer",
+   "label": "申请转学",
+   "value": "FALSE",
+   "evidence": "案情未涉及"
+  }
+ ],
+ "rules": [
+  {
+   "rule_id": "G04-01",
+   "applicability_conditions": [
+    "p_difficulty_certified"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G04-02",
+   "applicability_conditions": [
+    "p_approved"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G04-05",
+   "applicability_conditions": [
+    "p_has_loan"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G04-06",
+   "applicability_conditions": [
+    "p_has_loan"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G04-07",
+   "applicability_conditions": [
+    "p_has_loan"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  },
+  {
+   "rule_id": "G04-08",
+   "applicability_conditions": [
+    "p_has_loan"
+   ],
+   "mutex_group": null,
+   "consequence_branches": []
+  }
+ ]
+}

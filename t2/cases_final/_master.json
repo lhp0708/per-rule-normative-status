@@ -1,0 +1,272 @@
+[
+ {
+  "gid": "G01",
+  "orig": "C2",
+  "topic_key": "C",
+  "topic": "学籍考核",
+  "variant": "缺体检结论",
+  "intended_status": "CONDITIONAL",
+  "target_rule": "G03-06",
+  "defect_type": null,
+  "n_rules": 10,
+  "path": "D:\\CampusRAG\\新方向\\t2\\cases_final\\G01_学籍_缺体检结论.xlsx",
+  "sheets": [
+   "案情",
+   "状态标注",
+   "选项速查",
+   "说明"
+  ]
+ },
+ {
+  "gid": "G02",
+  "orig": "E4",
+  "topic_key": "E",
+  "topic": "学位授予",
+  "variant": "缺考研事实",
+  "intended_status": "CONDITIONAL",
+  "target_rule": "G05-05",
+  "defect_type": null,
+  "n_rules": 8,
+  "path": "D:\\CampusRAG\\新方向\\t2\\cases_final\\G02_学位_缺考研事实.xlsx",
+  "sheets": [
+   "案情",
+   "状态标注",
+   "选项速查",
+   "说明"
+  ]
+ },
+ {
+  "gid": "G03",
+  "orig": "E3",
+  "topic_key": "E",
+  "topic": "学位授予",
+  "variant": "作弊但获救济",
+  "intended_status": "DEFEATED",
+  "target_rule": "G05-04",
+  "defect_type": "EXCEPTION+SPECIFICITY",
+  "n_rules": 8,
+  "path": "D:\\CampusRAG\\新方向\\t2\\cases_final\\G03_学位_作弊但获救济.xlsx",
+  "sheets": [
+   "案情",
+   "状态标注",
+   "选项速查",
+   "说明"
+  ]
+ },
+ {
+  "gid": "G04",
+  "orig": "C1",
+  "topic_key": "C",
+  "topic": "学籍考核",
+  "variant": "已毕业",
+  "intended_status": "NOT_APPLICABLE",
+  "target_rule": "G03-09",
+  "defect_type": null,
+  "n_rules": 10,
+  "path": "D:\\CampusRAG\\新方向\\t2\\cases_final\\G04_学籍_已毕业.xlsx",
+  "sheets": [
+   "案情",
+   "状态标注",
+   "选项速查",
+   "说明"
+  ]
+ },
+ {
+  "gid": "G05",
+  "orig": "D4",
+  "topic_key": "D",
+  "topic": "奖助学金",
+  "variant": "缺还款状态",
+  "intended_status": "CONDITIONAL",
+  "target_rule": "G04-08",
+  "defect_type": null,
+  "n_rules": 6,
+  "path": "D:\\CampusRAG\\新方向\\t2\\cases_final\\G05_奖助_缺还款状态.xlsx",
+  "sheets": [
+   "案情",
+   "状态标注",
+   "选项速查",
+   "说明"
+  ]
+ },
+ {
+  "gid": "G06",
+  "orig": "E1",
+  "topic_key": "E",
+  "topic": "学位授予",
+  "variant": "全部符合",
+  "intended_status": "GOVERNING",
+  "target_rule": "G05-03",
+  "defect_type": null,
+  "n_rules": 8,
+  "path": "D:\\CampusRAG\\新方向\\t2\\cases_final\\G06_学位授予_全部符合.xlsx",
+  "sheets": [
+   "案情",
+   "状态标注",
+   "选项速查",
+   "说明"
+  ]
+ },
+ {
+  "gid": "G07",
+  "orig": "A3",
+  "topic_key": "A",
+  "topic": "推免",
+  "variant": "缺关键事实",
+  "intended_status": "CONDITIONAL",
+  "target_rule": "G01-02",
+  "defect_type": null,
+  "n_rules": 7,
+  "path": "D:\\CampusRAG\\新方向\\t2\\cases_final\\G07_推免_缺关键事实.xlsx",
+  "sheets": [
+   "案情",
+   "状态标注",
+   "选项速查",
+   "说明"
+  ]
+ },
+ {
+  "gid": "G08",
+  "orig": "C4",
+  "topic_key": "C",
+  "topic": "学籍考核",
+  "variant": "保留资格与注册并存",
+  "intended_status": "DEFEATED",
+  "target_rule": "G03-05",
+  "defect_type": "EXCEPTION",
+  "n_rules": 10,
+  "path": "D:\\CampusRAG\\新方向\\t2\\cases_final\\G08_学籍_入学后注册冲突.xlsx",
+  "sheets": [
+   "案情",
+   "状态标注",
+   "选项速查",
+   "说明"
+  ]
+ },
+ {
+  "gid": "G09",
+  "orig": "B1",
+  "topic_key": "B",
+  "topic": "违纪处分",
+  "variant": "普通情形",
+  "intended_status": "GOVERNING",
+  "target_rule": "G02-03",
+  "defect_type": null,
+  "n_rules": 11,
+  "path": "D:\\CampusRAG\\新方向\\t2\\cases_final\\G09_违纪_普通情形.xlsx",
+  "sheets": [
+   "案情",
+   "状态标注",
+   "选项速查",
+   "说明"
+  ]
+ },
+ {
+  "gid": "G10",
+  "orig": "A1",
+  "topic_key": "A",
+  "topic": "推免",
+  "variant": "全部符合",
+  "intended_status": "GOVERNING",
+  "target_rule": "G01-12",
+  "defect_type": null,
+  "n_rules": 7,
+  "path": "D:\\CampusRAG\\新方向\\t2\\cases_final\\G10_推免_全部符合.xlsx",
+  "sheets": [
+   "案情",
+   "状态标注",
+   "选项速查",
+   "说明"
+  ]
+ },
+ {
+  "gid": "G11",
+  "orig": "A4",
+  "topic_key": "A",
+  "topic": "推免",
+  "variant": "旧奖项计时",
+  "intended_status": "GOVERNING",
+  "target_rule": "G01-02",
+  "defect_type": "TEMPORAL_BRANCH",
+  "n_rules": 7,
+  "path": "D:\\CampusRAG\\新方向\\t2\\cases_final\\G11_推免_旧奖项计时.xlsx",
+  "sheets": [
+   "案情",
+   "状态标注",
+   "选项速查",
+   "说明"
+  ]
+ },
+ {
+  "gid": "G12",
+  "orig": "B2",
+  "topic_key": "B",
+  "topic": "违纪处分",
+  "variant": "缺是否主动报告",
+  "intended_status": "CONDITIONAL",
+  "target_rule": "G02-06",
+  "defect_type": null,
+  "n_rules": 11,
+  "path": "D:\\CampusRAG\\新方向\\t2\\cases_final\\G12_违纪_缺关键事实.xlsx",
+  "sheets": [
+   "案情",
+   "状态标注",
+   "选项速查",
+   "说明"
+  ]
+ },
+ {
+  "gid": "G13",
+  "orig": "D1",
+  "topic_key": "D",
+  "topic": "奖助学金",
+  "variant": "符合条件",
+  "intended_status": "GOVERNING",
+  "target_rule": "G04-02",
+  "defect_type": null,
+  "n_rules": 6,
+  "path": "D:\\CampusRAG\\新方向\\t2\\cases_final\\G13_奖助_符合条件.xlsx",
+  "sheets": [
+   "案情",
+   "状态标注",
+   "选项速查",
+   "说明"
+  ]
+ },
+ {
+  "gid": "G14",
+  "orig": "B4",
+  "topic_key": "B",
+  "topic": "违纪处分",
+  "variant": "证据不足",
+  "intended_status": "UNRESOLVED",
+  "target_rule": "G02-04",
+  "defect_type": "INSUFFICIENT_EVIDENCE",
+  "n_rules": 11,
+  "path": "D:\\CampusRAG\\新方向\\t2\\cases_final\\G14_违纪_证据不足.xlsx",
+  "sheets": [
+   "案情",
+   "状态标注",
+   "选项速查",
+   "说明"
+  ]
+ },
+ {
+  "gid": "G15",
+  "orig": "D2",
+  "topic_key": "D",
+  "topic": "奖助学金",
+  "variant": "未认定困难",
+  "intended_status": "NOT_APPLICABLE",
+  "target_rule": "G04-01",
+  "defect_type": null,
+  "n_rules": 6,
+  "path": "D:\\CampusRAG\\新方向\\t2\\cases_final\\G15_奖助_未认定困难.xlsx",
+  "sheets": [
+   "案情",
+   "状态标注",
+   "选项速查",
+   "说明"
+  ]
+ }
+]
